@@ -1,3 +1,4 @@
+import { dispatch } from "../dispatcher";
 import { Pool } from "pg";
 import {
   getUserPreferences,
@@ -509,7 +510,6 @@ it("fills missing types and preserves global and category opt-outs across a lega
 });
 
 it("merges a partial in-memory type map without enabling restricted deliveries", async () => {
-  const { dispatch } = await import("../dispatcher");
   setDatabasePool(undefined);
   const userAddress = "partial";
   await setUserPreferences({

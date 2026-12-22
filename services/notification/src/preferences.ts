@@ -589,7 +589,11 @@ export function parsePreferencesInput(
     inapp_enabled: inappEnabled,
     types,
     browser_push_enabled:
-      body.browser_push_enabled !== undefined ? Boolean(body.browser_push_enabled) : pushEnabled,
+      typeof body.browser_push_enabled === "boolean"
+        ? body.browser_push_enabled
+        : pushEnabled === existing.channels.push
+          ? existing.browser_push_enabled ?? pushEnabled
+          : pushEnabled,
     emailAddress: body.emailAddress ?? existing.emailAddress,
     pushTokens: body.pushTokens ?? existing.pushTokens,
     updated_at: new Date().toISOString(),
